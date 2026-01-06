@@ -33,7 +33,6 @@ async def async_setup_entry(
 
     entities = []
 
-    # Add climate entity for devices with heating or humidifier capability
     device_capabilities = coordinator.device_capabilities
     if "Heating" in device_capabilities or "Humidifier" in device_capabilities:
         entities.append(DysonClimateEntity(coordinator))

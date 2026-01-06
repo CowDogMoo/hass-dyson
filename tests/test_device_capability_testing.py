@@ -450,7 +450,6 @@ class TestCapabilityBasedEntityCreation:
             coordinator._device_category = base_config_entry.data.get(
                 "device_category", ""
             )
-            # Add has_capability method for tests that need it
             coordinator.has_capability = (
                 lambda cap: cap in coordinator._device_capabilities
             )
@@ -482,7 +481,6 @@ class TestCapabilityBasedEntityCreation:
             coordinator._device_category = base_config_entry.data.get(
                 "device_category", ""
             )
-            # Add has_capability method for tests that need it
             coordinator.has_capability = (
                 lambda cap: cap in coordinator._device_capabilities
             )
@@ -579,7 +577,6 @@ class TestCapabilityBasedEntityCreation:
             coordinator._device_category = base_config_entry.data.get(
                 "device_category", ""
             )
-            # Add has_capability method for tests that need it
             coordinator.has_capability = (
                 lambda cap: cap in coordinator._device_capabilities
             )
@@ -629,7 +626,6 @@ class TestRealDeviceScenarios:
             coordinator.config_entry = config_entry
             coordinator._device_capabilities = config_entry.data.get("capabilities", [])
             coordinator._device_category = config_entry.data.get("device_category", "")
-            # Add has_capability method for tests that need it
             coordinator.has_capability = (
                 lambda cap: cap in coordinator._device_capabilities
             )
@@ -663,7 +659,6 @@ class TestRealDeviceScenarios:
             coordinator.config_entry = config_entry
             coordinator._device_capabilities = config_entry.data.get("capabilities", [])
             coordinator._device_category = config_entry.data.get("device_category", "")
-            # Add has_capability method for tests that need it
             coordinator.has_capability = (
                 lambda cap: cap in coordinator._device_capabilities
             )
@@ -700,7 +695,6 @@ class TestRealDeviceScenarios:
             coordinator.config_entry = config_entry
             coordinator._device_capabilities = config_entry.data.get("capabilities", [])
             coordinator._device_category = config_entry.data.get("device_category", "")
-            # Add has_capability method for tests that need it
             coordinator.has_capability = (
                 lambda cap: cap in coordinator._device_capabilities
             )

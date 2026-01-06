@@ -1493,7 +1493,6 @@ async def async_register_device_services_for_coordinator(
     # Determine which services need to be registered based on capabilities
     services_to_register = set()
 
-    # Add services based on device capabilities from coordinator
     device_capabilities = getattr(coordinator, "device_capabilities", []) or []
 
     # Also check device object capabilities if available and coordinator capabilities are empty
@@ -1515,7 +1514,7 @@ async def async_register_device_services_for_coordinator(
         if capability in DEVICE_CAPABILITY_SERVICES:
             services_to_register.update(DEVICE_CAPABILITY_SERVICES[capability])
 
-    # Add services based on device categories (for backward compatibility)
+    # Services based on device categories (for backward compatibility)
     categories = _get_device_categories_for_coordinator(coordinator)
     for category in categories:
         if category in DEVICE_CATEGORY_SERVICES:

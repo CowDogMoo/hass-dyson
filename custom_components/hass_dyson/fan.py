@@ -198,7 +198,6 @@ class DysonFan(DysonEntity, FanEntity):
 
         self._attr_unique_id = f"{coordinator.serial_number}_fan"
         self._attr_name = None  # Use device name from device_info
-        # Base features for all fans
         self._attr_supported_features = (
             FanEntityFeature.SET_SPEED
             | FanEntityFeature.PRESET_MODE
@@ -206,12 +205,10 @@ class DysonFan(DysonEntity, FanEntity):
             | FanEntityFeature.TURN_OFF
         )
 
-        # Add direction support if device reports direction state (fdir)
         self._direction_supported = self._check_direction_support()
         if self._direction_supported:
             self._attr_supported_features |= FanEntityFeature.DIRECTION
 
-        # Add oscillation support if device reports oscillation state (oson)
         self._oscillation_supported = self._check_oscillation_support()
         if self._oscillation_supported:
             self._attr_supported_features |= FanEntityFeature.OSCILLATE
@@ -224,7 +221,6 @@ class DysonFan(DysonEntity, FanEntity):
         # Set up preset modes based on heating capability
         if self._has_heating:
             self._attr_preset_modes = ["Auto", "Manual", "Heat"]
-            # Add climate-specific attributes for heating devices
             self._attr_temperature_unit = UnitOfTemperature.CELSIUS
             self._attr_min_temp = 1
             self._attr_max_temp = 37

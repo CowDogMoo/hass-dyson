@@ -98,7 +98,6 @@ class TestSensorPlatformSetup:
         async_add_entities = MagicMock()
 
         mock_coordinator.device_capabilities = ["Heating"]
-        # Add environmental data with temperature data for sensor creation
         mock_coordinator.data = {
             "environmental-data": {
                 "tact": "2731",  # Temperature data in Kelvin*10 format
@@ -126,7 +125,6 @@ class TestSensorPlatformSetup:
 
         mock_coordinator.device_capabilities = ["Heating"]
         mock_coordinator.device_category = ["EC"]
-        # No environmental data provided - should not create sensor
         mock_coordinator.data = {}
         hass.data = {DOMAIN: {config_entry.entry_id: mock_coordinator}}
 
@@ -152,7 +150,6 @@ class TestSensorPlatformSetup:
 
         mock_coordinator.device_capabilities = ["Humidifier"]
         mock_coordinator.device_category = ["EC"]
-        # No environmental data provided - should still create humidifier sensors
         mock_coordinator.data = {}
         hass.data = {DOMAIN: {config_entry.entry_id: mock_coordinator}}
 
@@ -659,7 +656,6 @@ class TestSensorPlatformSetupAdvanced:
 
         mock_coordinator.device_capabilities = ["Humidifier"]
         mock_coordinator.device_category = ["EC"]
-        # Add environmental data with humidity data for sensor creation
         mock_coordinator.data = {
             "environmental-data": {
                 "hact": "45",  # Humidity data in percentage format

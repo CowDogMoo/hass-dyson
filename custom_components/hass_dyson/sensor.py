@@ -512,8 +512,7 @@ async def async_setup_entry(  # noqa: C901
             coordinator.data.get("environmental-data", {}) if coordinator.data else {}
         )
 
-        # Add PM2.5, PM10, P25R, P10R, and gas sensors for devices with ExtendedAQ capability
-        # ExtendedAQ now supports PM2.5, PM10, CO2, NO2, and HCHO (Formaldehyde) metrics per discovery.md
+        # ExtendedAQ capability supports PM2.5, PM10, CO2, NO2, and HCHO (Formaldehyde) metrics per discovery.md
         # Gas sensor key mappings (per cmgrayb/libdyson-neon):
         # - CO2: co2r (not co2)
         # - HCHO (VOC): va10 (not hcho)
@@ -523,8 +522,7 @@ async def async_setup_entry(  # noqa: C901
         ):
             _LOGGER.debug("Adding ExtendedAQ sensors for device %s", device_serial)
 
-            # Add PM2.5 and PM10 sensors for ExtendedAQ devices
-            # These sensors now automatically use revised values (p25r, p10r) when available,
+            # PM2.5 and PM10 sensors automatically use revised values (p25r, p10r) when available,
             # falling back to legacy values (pm25, pm10) for older devices
             entities.extend(
                 [
@@ -533,7 +531,6 @@ async def async_setup_entry(  # noqa: C901
                 ]
             )
 
-            # Add CO2 sensor if CO2 data is present
             if "co2r" in env_data:
                 _LOGGER.debug(
                     "Adding CO2 sensor for device %s - CO2 data detected", device_serial
@@ -545,7 +542,6 @@ async def async_setup_entry(  # noqa: C901
                     device_serial,
                 )
 
-            # Add NO2 sensor if NO2 data is present
             if "noxl" in env_data:
                 _LOGGER.debug(
                     "Adding NO2 sensor for device %s - NO2 data detected", device_serial
@@ -557,7 +553,6 @@ async def async_setup_entry(  # noqa: C901
                     device_serial,
                 )
 
-            # Add VOC sensor if VOC data is present (va10)
             if "va10" in env_data:
                 _LOGGER.debug(
                     "Adding VOC sensor for device %s - VOC data detected",
@@ -570,7 +565,6 @@ async def async_setup_entry(  # noqa: C901
                     device_serial,
                 )
 
-            # Add Formaldehyde sensor if HCHO data is present (hchr or hcho)
             if "hchr" in env_data or "hcho" in env_data:
                 _LOGGER.debug(
                     "Adding Formaldehyde sensor for device %s - HCHO data detected",
@@ -588,7 +582,7 @@ async def async_setup_entry(  # noqa: C901
                 device_serial,
             )
 
-        # Add WiFi-related sensors only for "ec" and "robot" device categories (devices with WiFi connectivity)
+        # WiFi-related sensors only for "ec" and "robot" device categories (devices with WiFi connectivity)
         if any(cat in ["ec", "robot"] for cat in device_category):
             _LOGGER.debug("Adding WiFi sensors for device %s", device_serial)
             entities.extend(
@@ -604,7 +598,6 @@ async def async_setup_entry(  # noqa: C901
                 device_category,
             )
 
-        # Add HEPA filter sensors only for devices with ExtendedAQ capability
         if has_any_capability_safe(
             capabilities, ["ExtendedAQ", "extended_aq", "extendedAQ"]
         ):
@@ -621,14 +614,13 @@ async def async_setup_entry(  # noqa: C901
                 device_serial,
             )
 
-        # Add carbon filter sensors based on device state data presence
+        # Carbon filter sensors based on device state data presence
         # Check if carbon filter data is present in device state (cflt field)
         device_data = (
             coordinator.data.get("product-state", {}) if coordinator.data else {}
         )
         carbon_filter_type = device_data.get("cflt")
 
-        # Add carbon filter sensors if filter data exists and is not "NONE" or "SCOG"
         if carbon_filter_type is not None and str(carbon_filter_type).upper() not in [
             "NONE",
             "SCOG",
@@ -651,7 +643,7 @@ async def async_setup_entry(  # noqa: C901
                 carbon_filter_type,
             )
 
-        # Add temperature sensor based on capability AND data presence
+        # Temperature sensor based on capability AND data presence
         # Check both capability and actual data availability in environmental response
         has_temp_capability = has_capability_safe(
             capabilities, "heating"
@@ -677,7 +669,7 @@ async def async_setup_entry(  # noqa: C901
                 device_serial,
             )
 
-        # Add humidity sensor based on capability AND data presence
+        # Humidity sensor based on capability AND data presence
         # Check both capability and actual data availability in environmental response
         has_humidity_capability = has_any_capability_safe(
             capabilities, ["Humidifier", "humidifier", "Humidity"]
@@ -703,7 +695,7 @@ async def async_setup_entry(  # noqa: C901
                 device_serial,
             )
 
-        # Add formaldehyde sensor for devices with Formaldehyde capability (manual testing placeholder)
+        # Formaldehyde sensor for devices with Formaldehyde capability (manual testing placeholder)
         # Only add if NOT already covered by ExtendedAQ capability to prevent duplicates
         # Formaldehyde capability forces sensor creation for UI testing (regardless of data presence)
         if has_any_capability_safe(
@@ -731,7 +723,7 @@ async def async_setup_entry(  # noqa: C901
                 device_serial,
             )
 
-        # Add gas sensors for devices with VOC capability (manual testing placeholder)
+        # Gas sensors for devices with VOC capability (manual testing placeholder)
         # Only add if NOT already covered by ExtendedAQ capability to prevent duplicates
         # VOC capability forces sensor creation for UI testing (regardless of data presence)
         if has_any_capability_safe(
@@ -743,11 +735,8 @@ async def async_setup_entry(  # noqa: C901
                 "Adding gas sensors for device %s - VOC capability (forced creation for UI testing)",
                 device_serial,
             )
-            # Add VOC sensor for UI testing
             entities.append(DysonVOCSensor(coordinator))
-            # Add NO2 sensor for UI testing
             entities.append(DysonNO2Sensor(coordinator))
-            # Add CO2 sensor for UI testing
             entities.append(DysonCO2Sensor(coordinator))
         elif has_any_capability_safe(
             capabilities, [CAPABILITY_VOC]
@@ -764,7 +753,6 @@ async def async_setup_entry(  # noqa: C901
                 device_serial,
             )
 
-        # Add humidifier-specific sensors for devices with Humidifier capability
         if has_any_capability_safe(capabilities, ["Humidifier", "humidifier"]):
             _LOGGER.debug(
                 "Adding humidifier sensors for device %s - Humidifier capability detected",
@@ -782,7 +770,6 @@ async def async_setup_entry(  # noqa: C901
                 device_serial,
             )
 
-        # Add battery sensor only for devices with robot category
         # Robot devices report battery level via the vacuum entity battery_level property
         # No separate battery sensor needed - vacuum entity handles both control and battery monitoring
         if any(cat in ["robot"] for cat in device_category):

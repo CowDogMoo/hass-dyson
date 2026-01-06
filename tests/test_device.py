@@ -236,7 +236,6 @@ class TestDysonDevice:
             credential="local_cred",
         )
 
-        # Add mock environmental callback
         callback_called = []
 
         def mock_callback():
@@ -1406,11 +1405,9 @@ class TestDysonDeviceMessageHandling:
 
         callback = MagicMock()
 
-        # Add callback
         device.add_environmental_callback(callback)
         assert callback in device._environmental_callbacks
 
-        # Remove callback
         device.remove_environmental_callback(callback)
         assert callback not in device._environmental_callbacks
 
@@ -1425,11 +1422,9 @@ class TestDysonDeviceMessageHandling:
 
         callback = MagicMock()
 
-        # Add callback
         device.add_message_callback(callback)
         assert callback in device._message_callbacks
 
-        # Remove callback
         device.remove_message_callback(callback)
         assert callback not in device._message_callbacks
 
@@ -1457,11 +1452,9 @@ class TestDysonDeviceMessageHandling:
             credential="test_cred",
         )
 
-        # Add callback to verify it gets triggered
         callback = MagicMock()
         device.add_environmental_callback(callback)
 
-        # Add some PM data to ensure the callback gets triggered
         test_data = {
             "msg": "ENVIRONMENTAL-CURRENT-SENSOR-DATA",
             "data": {
@@ -1527,7 +1520,6 @@ class TestDysonDeviceMessageHandling:
             credential="test_cred",
         )
 
-        # Add callback
         callback = MagicMock()
         device.add_message_callback(callback)
 

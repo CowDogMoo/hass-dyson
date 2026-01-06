@@ -165,7 +165,6 @@ async def async_setup(hass: HomeAssistant, config: dict[str, Any]) -> bool:
             "discovery_method": device_config.get("discovery_method", DISCOVERY_CLOUD),
         }
 
-        # Add cloud credentials if provided and device uses cloud discovery
         if (
             device_config.get("discovery_method", DISCOVERY_CLOUD) == DISCOVERY_CLOUD
             and cloud_username
@@ -174,7 +173,6 @@ async def async_setup(hass: HomeAssistant, config: dict[str, Any]) -> bool:
             entry_data[CONF_USERNAME] = cloud_username
             entry_data[CONF_PASSWORD] = cloud_password
 
-        # Add optional fields if present
         if "hostname" in device_config:
             entry_data["hostname"] = device_config["hostname"]
         if "credential" in device_config:
@@ -733,11 +731,8 @@ def _get_platforms_for_device(coordinator: DysonDataUpdateCoordinator) -> list[s
     if any(
         cat in ["ec"] for cat in device_category
     ):  # Environment Cleaner (fans with filters)
-        # For fans, add fan platform and supporting control platforms
         platforms.append("fan")
-        # Add number and select platforms for advanced controls
         platforms.extend(["number", "select"])
-        # Add climate platform only for devices with heating capability
         if "Heating" in device_capabilities:
             platforms.append("climate")
 
@@ -746,7 +741,6 @@ def _get_platforms_for_device(coordinator: DysonDataUpdateCoordinator) -> list[s
     ):  # Cleaning devices
         platforms.append("vacuum")
 
-    # Add capability-based platforms for enhanced functionality
     if (
         "Scheduling" in device_capabilities
         or "AdvanceOscillationDay1" in device_capabilities
@@ -756,20 +750,15 @@ def _get_platforms_for_device(coordinator: DysonDataUpdateCoordinator) -> list[s
         if "select" not in platforms:
             platforms.append("select")
 
-    # Add switch platform for devices with switching capabilities
     if "Switch" in device_capabilities or any(cat in ["ec"] for cat in device_category):
         platforms.append("switch")
 
-    # Add humidifier platform for EC devices - the platform will check device state
-    # for "hume" key to determine if humidifier should be set up
     if any(cat in ["ec"] for cat in device_category):
         platforms.append("humidifier")
 
-    # Add update platform for cloud-discovered devices (for firmware updates)
     from .const import CONF_DISCOVERY_METHOD, DISCOVERY_CLOUD
 
     if coordinator.config_entry.data.get(CONF_DISCOVERY_METHOD) == DISCOVERY_CLOUD:
         platforms.append("update")
 
-    # Remove duplicates and return
     return list(set(platforms))
