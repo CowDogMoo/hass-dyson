@@ -373,7 +373,7 @@ class TestConfigFlowCapabilityExtraction:
         class Device:
             serial_number = "TEST-123"
             name = "Test Device"
-            type = "358E"  # Correct attribute
+            type = "358E"
             # product_type doesn't exist in libdyson-rest v0.5.0
         
         device = Device()
