@@ -405,7 +405,7 @@ class TestSwitchCoverageEnhancement:
         assert attributes is not None
         assert attributes["heating_mode"] == "HEAT"
         assert attributes["heating_enabled"] is True
-        assert attributes["target_temperature"] == 19.9  # Correct calculated value
+        assert attributes["target_temperature"] == 19.9
         assert attributes["target_temperature_kelvin"] == "2930"
 
     def test_heating_switch_extra_state_attributes_invalid_temperature(self):

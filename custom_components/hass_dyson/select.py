@@ -35,20 +35,16 @@ async def async_setup_entry(
 
     # Fan control mode moved to fan platform preset modes
 
-    # Add additional selects based on capabilities
     device_capabilities = coordinator.device_capabilities
 
-    # Only show oscillation mode select for devices with advanced oscillation capability
     if "AdvanceOscillationDay1" in device_capabilities:
         entities.append(DysonOscillationModeSelect(coordinator))
     elif "AdvanceOscillationDay0" in device_capabilities:
         entities.append(DysonOscillationModeDay0Select(coordinator))
 
-    # Add water hardness select for humidifier devices
     if "Humidifier" in device_capabilities:
         entities.append(DysonWaterHardnessSelect(coordinator))
 
-    # Add robot vacuum power level selects based on device category and capabilities
     device_categories = getattr(coordinator, "device_category", [])
     if isinstance(device_categories, list) and any(
         cat == DEVICE_CATEGORY_ROBOT for cat in device_categories

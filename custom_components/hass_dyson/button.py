@@ -27,7 +27,6 @@ async def async_setup_entry(
 
     entities = []
 
-    # Add reconnect button (safe utility button)
     entities.append(DysonReconnectButton(coordinator))
 
     # Filter reset buttons removed - users can use services/actions instead

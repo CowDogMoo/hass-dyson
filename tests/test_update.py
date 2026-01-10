@@ -108,12 +108,10 @@ class TestDysonFirmwareUpdateEntity:
         coordinator.device = Mock()
         coordinator.device.is_connected = True
         coordinator.last_update_success = True
-        # Add firmware properties
         coordinator.firmware_version = "21.08.01"
         coordinator.firmware_latest_version = "21.09.01"
         coordinator.firmware_update_in_progress = False
         coordinator.firmware_auto_update_enabled = False
-        # Add firmware update methods
         coordinator.async_install_firmware_update = AsyncMock()
         return coordinator
 

@@ -42,7 +42,7 @@ def mock_coordinator():
     coordinator.device.send_command = AsyncMock()
     coordinator.device.get_state_value = MagicMock(return_value="OFF")
     coordinator.async_request_refresh = AsyncMock()
-    coordinator.device_capabilities = []  # Add device capabilities mock
+    coordinator.device_capabilities = []
 
     return coordinator
 
@@ -79,7 +79,7 @@ def mock_coordinator_no_direction():
     coordinator.device.send_command = AsyncMock()
     coordinator.device.get_state_value = MagicMock(return_value="OFF")
     coordinator.async_request_refresh = AsyncMock()
-    coordinator.device_capabilities = []  # Add device capabilities mock
+    coordinator.device_capabilities = []
 
     return coordinator
 

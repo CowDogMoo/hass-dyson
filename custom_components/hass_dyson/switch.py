@@ -27,12 +27,10 @@ async def async_setup_entry(
 
     entities: list[SwitchEntity] = []
 
-    # Basic switches for all devices
     entities.append(DysonNightModeSwitch(coordinator))
 
     # Auto mode switch removed - now handled by fan platform preset modes
 
-    # Add firmware auto-update switch for cloud-discovered devices only
     from .const import CONF_DISCOVERY_METHOD, DISCOVERY_CLOUD
 
     if config_entry.data.get(CONF_DISCOVERY_METHOD) == DISCOVERY_CLOUD:
@@ -42,7 +40,6 @@ async def async_setup_entry(
             coordinator.serial_number,
         )
 
-    # Add additional switches based on capabilities
     device_capabilities = coordinator.device_capabilities
 
     # Note: Oscillation is now handled natively by the fan platform via FanEntityFeature.OSCILLATE

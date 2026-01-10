@@ -125,14 +125,12 @@ async def async_setup_entry(
 
     entities: list[BinarySensorEntity] = []
 
-    # Basic binary sensors for all devices
     entities.extend(
         [
             DysonFilterReplacementSensor(coordinator),
         ]
     )
 
-    # Add firmware update available sensor for cloud-discovered devices only
     # TODO: Temporarily disabled due to bug in libdyson-rest firmware update detection
     # Will be re-enabled when libdyson-rest properly supports firmware update availability
     # from .const import CONF_DISCOVERY_METHOD, DISCOVERY_CLOUD
@@ -140,7 +138,6 @@ async def async_setup_entry(
     #     entities.append(DysonFirmwareUpdateAvailableSensor(coordinator))
     #     _LOGGER.debug("Adding firmware update available sensor for cloud device %s", coordinator.serial_number)
 
-    # Individual fault binary sensors - filter by device category and capabilities
     device_categories = coordinator.device_category
     device_capabilities = coordinator.device_capabilities
 
@@ -150,7 +147,6 @@ async def async_setup_entry(
         device_capabilities,
     )
 
-    # Create fault sensors for all fault types that are relevant to this device
     for fault_code, fault_info in FAULT_TRANSLATIONS.items():
         if _is_fault_code_relevant(fault_code, device_categories, device_capabilities):
             entities.append(DysonFaultSensor(coordinator, fault_code, fault_info))
